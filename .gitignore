@@ -89,6 +89,9 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.env
+.env.*
+!.env.example
 
 # Spyder project settings
 .spyderproject
@@ -105,3 +108,21 @@ venv.bak/
 
 # configuration
 *.ini
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# ruff
+.ruff_cache/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+
+# Local data
+data/private/
+data/raw/
