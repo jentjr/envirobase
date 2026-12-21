@@ -1,4 +1,3 @@
-```markdown
 # Architecture Decisions
 
 This document records major design decisions for Envirobase.
