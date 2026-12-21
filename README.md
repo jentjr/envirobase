@@ -118,7 +118,7 @@ Envirobase is intended to support:
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 
-##Disclaimer
+## Disclaimer
 
 Envirobase is under active development. Database structures, APIs, and functionality may change before the first stable release.
 Users are responsible for independently validating analytical and regulatory outputs before relying on them for compliance decisions.
