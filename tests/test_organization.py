@@ -1,10 +1,9 @@
 from uuid import uuid4
 
-from sqlalchemy import inspect
-from sqlalchemy.orm import MANYTOONE, ONETOMANY
-
 import pytest
+from sqlalchemy import inspect
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import MANYTOONE, ONETOMANY
 
 from envirobase.db.models import (
     Organization,
@@ -113,6 +112,7 @@ def test_organizational_unit_cannot_reference_another_organization(session):
     with pytest.raises(IntegrityError):
         session.commit()
 
+
 def test_organizational_unit_parent_relationship(session):
     organization = Organization(
         organization_code="TEST",
@@ -138,6 +138,7 @@ def test_organizational_unit_parent_relationship(session):
     assert child.parent_unit_id == parent.organizational_unit_id
     assert child.organization_id == organization.organization_id
     assert child.parent == parent
+
 
 def test_organizational_unit_relationship_after_reload(session):
     organization = Organization(
@@ -170,6 +171,7 @@ def test_organizational_unit_relationship_after_reload(session):
     assert reloaded is not None
     assert reloaded.parent is not None
     assert reloaded.parent.unit_code == "ENV"
+
 
 def test_organizational_unit_relationship_directions():
     mapper = inspect(OrganizationalUnit)

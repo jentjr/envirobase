@@ -14,14 +14,11 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     Uuid,
-    and_,
 )
 from sqlalchemy.orm import (
     Mapped,
-    foreign,
     mapped_column,
     relationship,
-    remote,
 )
 
 from envirobase.db.base import Base
@@ -209,22 +206,20 @@ class OrganizationalUnit(Base):
 
     parent: Mapped[OrganizationalUnit | None] = relationship(
         "OrganizationalUnit",
-        primaryjoin=lambda: and_(
-            OrganizationalUnit.organization_id
-            == remote(OrganizationalUnit.organization_id),
-            foreign(OrganizationalUnit.parent_unit_id)
-            == remote(OrganizationalUnit.organizational_unit_id),
-        ),
-        viewonly=False,
+        remote_side=lambda: [
+            OrganizationalUnit.organization_id,
+            OrganizationalUnit.organizational_unit_id,
+        ],
+        foreign_keys=lambda: [
+            OrganizationalUnit.parent_unit_id,
+        ],
+        back_populates="children",
     )
 
     children: Mapped[list[OrganizationalUnit]] = relationship(
         "OrganizationalUnit",
-        primaryjoin=lambda: and_(
-            OrganizationalUnit.organization_id
-            == remote(OrganizationalUnit.organization_id),
-            OrganizationalUnit.organizational_unit_id
-            == foreign(OrganizationalUnit.parent_unit_id),
-        ),
-        viewonly=True,
+        foreign_keys=lambda: [
+            OrganizationalUnit.parent_unit_id,
+        ],
+        back_populates="parent",
     )

@@ -1,5 +1,3 @@
-[![Build Status](https://travis-ci.org/jentjr/envirobase.svg?branch=master)](https://travis-ci.org/jentjr/envirobase)
-
 # Envirobase
 
 Envirobase is an open-source, Python-based environmental data management
@@ -12,8 +10,9 @@ traceability, interoperability, and reproducibility.
 
 ## Scope
 
-The data model is designed to accommodate additional environmental data,
-including:
+Initial development focuses on groundwater monitoring compliance.
+
+The underlying data model is designed to accommodate:
 
 - Groundwater, surface water, soil, and sediment monitoring
 - Laboratory analytical results and QA/QC data
@@ -28,13 +27,14 @@ including:
 
 - Python 3.11+
 - SQLAlchemy 2.x
-- PostgreSQL/PostGIS
-- Oracle Database/Oracle Spatial (planned)
 - SQLite (development testing)
+- PostgreSQL/PostGIS (planned)
+- Oracle Database/Oracle Spatial (planned)
 - Alembic
 - Pydantic
 - FastAPI (planned)
 - pytest
+- Ruff
 - Pixi
 
 ## Architecture
@@ -55,23 +55,28 @@ Additional schemas will support sampling, analytical results,
 field measurements, quality assurance, regulatory compliance,
 and statistical analysis.
 
+See [Architecture](docs/architecture.md) for additional details.
+
 ## Development Status
 
 **Status: Early development (v0.1.0)**
 
 Currently implemented:
 
-- Initial SQLAlchemy organization models
-- Organization and organizational-unit relationships
-- SQLite-based relational integrity tests
-- Automated testing with pytest
+- SQLAlchemy organization and organizational-unit models
+- Parent-child organization relationships
+- Effective-dated historical relationship models
+- Multiple organization relationship types
+- Basic relational integrity constraints
+- SQLite-based automated tests
 - Code quality checks with Ruff
 
 Planned:
 
-- Historical organization relationships
+- Temporal overlap and circular hierarchy enforcement
+- Historical relationship synchronization and auditing
 - PostgreSQL/PostGIS integration tests
-- Database migrations
+- Alembic database migrations
 - Environmental sampling and analytical results
 - Regulatory compliance data models
 - Statistical software integration
@@ -98,11 +103,15 @@ Run code quality checks:
 ```powershell
 pixi run -e dev ruff check .
 ```
+
 Format code:
 
 ```powershell
 pixi run -e dev ruff format .
 ```
+
+See the [Development Guide](docs/development.md) for additional information.
+
 ## Statistical Interoperability
 
 Envirobase is intended to support:
@@ -111,7 +120,8 @@ Envirobase is intended to support:
 - Data exports for Sanitas and EPA ProUCL
 - API-based access to validated environmental datasets
 - Reproducible statistical analyses
-- Statistical calculations will remain independent of the underlying environmental database.
+
+Statistical calculations will remain independent of the underlying environmental database.
 
 ## License
 
@@ -121,4 +131,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Disclaimer
 
 Envirobase is under active development. Database structures, APIs, and functionality may change before the first stable release.
+
 Users are responsible for independently validating analytical and regulatory outputs before relying on them for compliance decisions.
