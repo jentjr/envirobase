@@ -14,27 +14,27 @@ from envirobase.db.models import (
 
 def test_create_organization(session):
     organization = Organization(
-        organization_code="AEP",
-        organization_name="American Electric Power",
+        organization_code="TEST",
+        organization_name="Test Corporation",
     )
 
     session.add(organization)
     session.commit()
 
     assert organization.organization_id is not None
-    assert organization.organization_code == "AEP"
+    assert organization.organization_code == "TEST"
 
 
 def test_organization_code_must_be_unique(session):
     session.add_all(
         [
             Organization(
-                organization_code="AEP",
-                organization_name="American Electric Power",
+                organization_code="TEST",
+                organization_name="Test Corporation",
             ),
             Organization(
-                organization_code="AEP",
-                organization_name="Duplicate Organization",
+                organization_code="TEST",
+                organization_name="Duplicate Test Corporation",
             ),
         ]
     )
@@ -45,13 +45,13 @@ def test_organization_code_must_be_unique(session):
 
 def test_organization_hierarchy(session):
     parent = Organization(
-        organization_code="AEP",
-        organization_name="American Electric Power",
+        organization_code="TEST",
+        organization_name="Test Corporation",
     )
 
     child = Organization(
-        organization_code="OPERATING",
-        organization_name="Operating Company",
+        organization_code="TEST_OPERATING",
+        organization_name="Test Operating Company",
         parent=parent,
     )
 
@@ -115,8 +115,8 @@ def test_organizational_unit_cannot_reference_another_organization(session):
 
 def test_organizational_unit_parent_relationship(session):
     organization = Organization(
-        organization_code="AEP",
-        organization_name="American Electric Power",
+        organization_code="TEST",
+        organization_name="Test Corporation",
     )
 
     parent = OrganizationalUnit(
@@ -141,8 +141,8 @@ def test_organizational_unit_parent_relationship(session):
 
 def test_organizational_unit_relationship_after_reload(session):
     organization = Organization(
-        organization_code="AEP",
-        organization_name="American Electric Power",
+        organization_code="TEST",
+        organization_name="Test Corporation",
     )
 
     parent = OrganizationalUnit(
