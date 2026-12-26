@@ -97,6 +97,20 @@ The following tests remain planned:
 - Current and historical relationship synchronization
 - Database-specific integrity enforcement
 
+## Temporal Validation Tests
+
+The temporal test suite covers:
+
+- Overlapping effective periods
+- Adjacent effective periods
+- Open-ended relationships
+- Nonoverlapping relationships
+- Invalid date intervals
+
+Run the tests with:
+
+    pixi run -e dev pytest tests/test_temporal.py -v
+
 ## Development Conventions
 
 - Follow PEP 8 and modern Python conventions.

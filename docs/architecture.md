@@ -117,6 +117,19 @@ For example, a relationship valid throughout 2026 is represented as:
 The current implementation validates individual date intervals
 but does not yet prevent overlapping relationships.
 
+### Temporal Integrity
+
+Historical relationships use half-open effective-date intervals:
+inclusive start dates and exclusive end dates.
+
+A NULL end date represents an open-ended relationship.
+
+The application includes a reusable interval-overlap validation
+utility.
+
+Database-level overlap enforcement remains planned for PostgreSQL
+and Oracle.
+
 ### Planned Integrity Enforcement
 
 The following remain to be implemented:

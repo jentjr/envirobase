@@ -68,6 +68,7 @@ Currently implemented:
 - Effective-dated historical relationship models
 - Multiple organization relationship types
 - Basic relational integrity constraints
+- Reusable effective-date interval validation
 - SQLite-based automated tests
 - Code quality checks with Ruff
 

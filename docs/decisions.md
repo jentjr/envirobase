@@ -129,6 +129,14 @@ Current parent references remain available for efficient queries.
 Temporal overlap prevention and synchronization between current
 and historical relationships remain to be implemented.
 
+Temporal overlap detection uses half-open intervals.
+
+PostgreSQL will enforce nonoverlapping assignments through
+database exclusion constraints.
+
+SQLite provides initial application-level validation,
+while Oracle will require a separate database implementation.
+
 ### Open Design Question
 
 Determine whether effective-dated relationships should be
